@@ -2,7 +2,7 @@
 
 A full-stack e-commerce web application built using **React (Vite)** for the frontend and **Spring Boot** for the backend.
 
-The project uses an **H2 In-Memory Database**, making development simple, fast, and lightweight.
+The backend runs on **PostgreSQL** and covers products, carts and orders.
 
 ---
 
@@ -15,11 +15,10 @@ The project uses an **H2 In-Memory Database**, making development simple, fast, 
 - **Styling:** CSS, HTML, JavaScript
 
 ### **Backend**
-- **Framework:** Spring Boot (Java 17+)
-- **Web:** Spring Web
-- **Database:** H2 Database (In-Memory)
+- **Framework:** Spring Boot 3.5 (Java 21), Maven
+- **Database:** PostgreSQL with Flyway migrations
 - **ORM:** Spring Data JPA & Hibernate
-- **Architecture:** REST API
+- **Tests:** JUnit 5, Mockito
 
 ---
 
@@ -47,17 +46,16 @@ E-Com/
 │
 └── Java_Backend/
     └── ecom-proj/
-        ├── src/
-        │   └── main/
-        │       ├── java/com/example/ecom_proj/
-        │       │   ├── controller/
-        │       │   ├── model/
-        │       │   ├── repository/
-        │       │   ├── service/
-        │       │   └── EcomProjApplication.java
-        │       └── resources/
-        │           ├── application.properties
-        │           └── data.sql (optional)
+        ├── README.md                            # run, deploy, endpoints
+        ├── src/main/java/com/example/ecom_proj/
+        │   ├── controller/  dto/  mapper/       # HTTP
+        │   ├── service/                         # use cases
+        │   ├── domain/      repository/         # entities and rules, persistence
+        │   └── config/      exception/
+        ├── src/main/resources/
+        │   ├── application.properties           # your database settings
+        │   └── db/migration/                    # creates the tables
+        └── src/test/
 ```
 
 ---
@@ -75,15 +73,17 @@ The backend should be started first so the API is available for the frontend.
 cd Java_Backend/ecom-proj
 ```
 
-**Run the application:**
-You can run this using your IDE (IntelliJ/VS Code) or via the terminal:
+**Enter your database URL, username and password** in `src/main/resources/application.properties`. The tables are created
+automatically. Do not push your password to GitHub.
 
+**Run the application:**
 ```bash
 mvn spring-boot:run
 ```
 
-- **Server Port:** `http://localhost:8080`
-- **H2 Database Console:** `http://localhost:8080/h2-console` (Check `application.properties` for credentials).
+- **API:** `http://localhost:8081`
+- **Swagger UI:** `http://localhost:8081/swagger-ui.html`
+- **Deploying and all endpoints:** [backend README](Java_Backend/ecom-proj/README.md)
 
 <br>
 
@@ -120,4 +120,5 @@ Based on the project structure, the application includes:
 ## ⚠️ Current Status: Work in Progress
 **Note:** This is a live project currently under active development.
 - The **User Interface (UI)** is functional but not yet fully polished or attractive.
-- Some **Backend APIs** are still in progress and not yet fully completed.
+- The cart, checkout and "add product" **pages** are not connected to the new backend APIs yet.
+- There are no logins and no online payments.
